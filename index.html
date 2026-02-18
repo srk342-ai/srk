@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Permission for Trip</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            background-color: black;
+        }
+
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Added ./ to ensure it looks in the same folder */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('./aai.jpeg');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 1;
+            padding: 20px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.9);
+        }
+
+        p {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            margin: 5px 0;
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.9);
+        }
+
+        .btn-group {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 60px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            touch-action: manipulation;
+        }
+
+        #yes-btn { background-color: #00ce4c; color: white; }
+        
+        #no-btn { 
+            background-color: #ff2d37; 
+            color: white; 
+            position: absolute; 
+            transition: 0.1s ease;
+            z-index: 999;
+        }
+
+        .dare-text {
+            margin-top: 80px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        #success-content { display: none; }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            z-index: 1000;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container"></div>
+
+    <div class="container" id="main-content">
+        <h1>Heyyy Aai! 😇</h1>
+        <p>Eka trip vr jau?</p>
+        <p>Jau de na g? 🙏</p>
+        
+        <div class="btn-group">
+            <button class="btn" id="yes-btn" onclick="celebrate()">Yes! 💚</button>
+            <button class="btn" id="no-btn" onmouseover="moveButton()" ontouchstart="moveButton()">No 😢</button>
+        </div>
+        <p class="dare-text">(No click karun dakhav... I dare you 😏)</p>
+    </div>
+
+    <div class="container" id="success-content">
+        <h1>You are the best!! ❤️</h1>
+        <p>Thank you! Majak karat hoto 😂🥰</p>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40) + 20;
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40) + 20;
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('success-content').style.display = 'block';
+            
+            for (let i = 0; i < 150; i++) {
+                const colors = ['#f2d74e', '#95c3de', '#ff9a91', '#a2ffb3', '#be9fe1', '#ffffff'];
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.top = '-20px';
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.opacity = Math.random();
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+    </script>
+</body>
+</html>
